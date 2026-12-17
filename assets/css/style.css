@@ -343,3 +343,6 @@ address { font-style: normal; }
 /* Equipe: ao clicar no menu, a tela fica só no branco */
 #equipe { min-height: calc(100vh - var(--header-h) - 32px); min-height: calc(100lvh - var(--header-h) - 32px); }
 @media (max-width: 640px) { #equipe { min-height: calc(100vh - var(--header-h) - 24px); min-height: calc(100lvh - var(--header-h) - 24px); } }
+/* Sobre: ao clicar no menu, a seção seguinte (Equipe) não aparece embaixo */
+#sobre { min-height: calc(100vh - var(--header-h) + 48px); min-height: calc(100lvh - var(--header-h) + 48px); }
+@media (max-width: 640px) { #sobre { min-height: calc(100vh - var(--header-h) + 40px); min-height: calc(100lvh - var(--header-h) + 40px); } }
