@@ -35,7 +35,7 @@
   function topoReal(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
   function destino(secao) {
     var alvo = secao.querySelector(".eyebrow") || secao;
-    var folga = window.innerWidth <= 640 ? 28 : 44;
+    var folga = window.innerWidth <= 640 ? 24 : 32;
     var y = topoReal(alvo) - cabecalho.offsetHeight - folga;
     return Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight));
   }
