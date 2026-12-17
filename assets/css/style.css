@@ -334,3 +334,12 @@ address { font-style: normal; }
 .hero { min-height: 100vh; min-height: 100lvh; display: flex; flex-direction: column; }
 .hero > .hero__inner { flex: 1 0 auto; align-content: center; width: 100%; }
 .hero > .container { width: 100%; }
+/* Abertura: mesmo respiro entre a faixa do topo e o texto, e entre os 3 pontos e o fim da tela */
+@media (min-width: 901px) {
+  .hero { --respiro: clamp(28px, 5.5vh, 56px); padding: calc(var(--header-h) + var(--respiro)) 0 var(--respiro); }
+  .hero > .hero__inner { align-content: start; }
+  .hero__facts li, .hero__facts li + li { padding-bottom: 0; }
+}
+/* Equipe: ao clicar no menu, a tela fica só no branco */
+#equipe { min-height: calc(100vh - var(--header-h) - 32px); min-height: calc(100lvh - var(--header-h) - 32px); }
+@media (max-width: 640px) { #equipe { min-height: calc(100vh - var(--header-h) - 24px); min-height: calc(100lvh - var(--header-h) - 24px); } }
