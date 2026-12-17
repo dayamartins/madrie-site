@@ -47,6 +47,29 @@
     alvos.forEach(function (el) { el.classList.add("reveal"); io.observe(el); });
   }
 
+  // Símbolo da Madrie: anima ao abrir e de novo sempre que a pessoa volta ao topo (ou à aba)
+  var simbolo = document.querySelector(".hero__symbol");
+  if (simbolo) {
+    var simboloVisivel = true;
+    var animarSimbolo = function () {
+      simbolo.classList.remove("is-animando");
+      void simbolo.getBoundingClientRect();
+      simbolo.classList.add("is-animando");
+    };
+    animarSimbolo();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !simboloVisivel) animarSimbolo();
+          simboloVisivel = en.isIntersecting;
+        });
+      }, { threshold: 0.35 }).observe(simbolo);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && simboloVisivel) animarSimbolo();
+    });
+  }
+
   var ano = document.getElementById("ano");
   if (ano) ano.textContent = new Date().getFullYear();
 })();
