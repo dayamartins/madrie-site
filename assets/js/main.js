@@ -30,6 +30,41 @@
   nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", fecharMenu); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharMenu(); });
 
+  // Rolagem do menu: o título de cada seção para sempre no mesmo lugar, logo abaixo do cabeçalho
+  var cabecalho = document.querySelector(".header");
+  function topoReal(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+  function destino(secao) {
+    var alvo = secao.querySelector(".eyebrow") || secao;
+    var folga = window.innerWidth <= 640 ? 28 : 44;
+    var y = topoReal(alvo) - cabecalho.offsetHeight - folga;
+    return Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight));
+  }
+  function irPara(id, suave) {
+    var secao = document.getElementById(id);
+    if (!secao) return false;
+    var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: destino(secao), behavior: suave && !reduzir ? "smooth" : "instant" });
+    // confere ao final (imagens e fontes podem ter mudado a altura da página no caminho)
+    var corrigir = function () {
+      var y = destino(secao);
+      if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: "instant" });
+    };
+    if ("onscrollend" in window) window.addEventListener("scrollend", corrigir, { once: true });
+    else setTimeout(corrigir, 900);
+    return true;
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    var id = a.getAttribute("href").slice(1);
+    if (!id || id === "conteudo") return;
+    a.addEventListener("click", function (e) {
+      if (id === "topo") { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); history.replaceState(null, "", location.pathname + location.search); return; }
+      if (irPara(id, true)) { e.preventDefault(); history.replaceState(null, "", "#" + id); }
+    });
+  });
+  if (location.hash.length > 1) {
+    window.addEventListener("load", function () { irPara(decodeURIComponent(location.hash.slice(1)), false); });
+  }
+
   // Sombra no cabeçalho ao rolar
   var header = document.querySelector(".header");
   function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 8); }
